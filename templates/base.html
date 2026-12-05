@@ -76,6 +76,8 @@
       <span class="brand-name">Study<span>Hive</span></span>
     </a>
     {% if user.is_authenticated %}
+      <a class="btn btn-ghost" href="{% url 'home' %}">Home</a>
+      <a class="btn" href="{% url 'social_hub' %}">Social Hub</a>
       <span>Hi, {{ user.username }}</span>
       <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn-ghost">Log out</button></form>
     {% else %}
