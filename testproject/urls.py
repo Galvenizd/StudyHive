@@ -14,3 +14,11 @@ urlpatterns = [
     path('social/delete/<int:post_id>/', delete_post, name='delete_post'),
     path('social/comment/<int:post_id>/', add_comment, name='add_comment'),
 ]
+
+
+from testApp.views import find_students, follow_student
+
+urlpatterns += [
+    path('social/students/', find_students, name='find_students'),
+    path('social/follow/<int:user_id>/', follow_student, name='follow_student'),
+]

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Find Students | StudyHive{% endblock %}
+
+{% block content %}
+
+<h1>Find Students</h1>
+<p>Find and connect with your classmates.</p>
+
+<a class="btn btn-ghost" href="{% url 'social_hub' %}">
+    Back to Social Hub
+</a>
+
+<div class="post">
+    <form method="GET">
+        <input type="text" name="search"
+            value="{{ search }}"
+            placeholder="Search username..."
+            style="padding:12px; width:70%; border:1px solid #ddd; border-radius:10px;">
+
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+{% for student in students %}
+
+<div class="post" style="display:flex; align-items:center; justify-content:space-between;">
+
+    <div>
+        <strong>{{ student.username }}</strong>
+        <div style="color:gray;">StudyHive Student</div>
+    </div>
+
+    <form method="POST"
+        action="{% url 'follow_student' student.id %}">
+        {% csrf_token %}
+
+        <button type="submit">
+            {% if student.id in following %}
+                Unfollow
+            {% else %}
+                Follow
+            {% endif %}
+        </button>
+    </form>
+
+</div>
+
+{% empty %}
+
+<div class="post">
+    No students found.
+</div>
+
+{% endfor %}
+
+{% endblock %}

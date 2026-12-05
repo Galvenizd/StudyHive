@@ -73,3 +73,44 @@ def add_comment(request, post_id):
         )
 
     return redirect('social_hub')
+
+
+from django.contrib.auth.models import User
+from .models import Follow
+
+
+@login_required
+def find_students(request):
+    search = request.GET.get('search', '')
+
+    students = User.objects.exclude(id=request.user.id)
+
+    if search:
+        students = students.filter(username__icontains=search)
+
+    following = Follow.objects.filter(
+        follower=request.user
+    ).values_list('following_id', flat=True)
+
+    return render(request, 'find_students.html', {
+        'students': students,
+        'following': following,
+        'search': search
+    })
+
+
+@login_required
+@require_POST
+def follow_student(request, user_id):
+    student = get_object_or_404(User, id=user_id)
+
+    if student != request.user:
+        follow, created = Follow.objects.get_or_create(
+            follower=request.user,
+            following=student
+        )
+
+        if not created:
+            follow.delete()
+
+    return redirect('find_students')
