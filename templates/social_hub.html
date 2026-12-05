@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .social-container {
+        max-width: 750px;
+        margin: 30px auto;
+        padding: 15px;
+    }
+
+    .post-card {
+        background: white;
+        border: 1px solid #e5e5e5;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .social-container textarea,
+    .social-container input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        box-sizing: border-box;
+        margin-bottom: 10px;
+    }
+
+    .social-container button {
+        background: #f5a623;
+        color: black;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 20px;
+        cursor: pointer;
+    }
+
+    .post-actions {
+        display: flex;
+        gap: 10px;
+        margin: 15px 0;
+    }
+
+    .comment {
+        background: #f8f6f0;
+        padding: 10px;
+        border-radius: 8px;
+        margin: 8px 0;
+    }
+
+    .post-date {
+        color: gray;
+        font-size: 12px;
+    }
+
+    .post-content {
+        overflow-wrap: anywhere;
+    }
+</style>
+
+<div class="social-container">
+
+    <h1>Social Hub</h1>
+    <p>Connect and share with your classmates.</p>
+
+    <div class="post-card">
+        <h3>Create a Post</h3>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <textarea name="content" rows="3"
+                placeholder="What's on your mind?"
+                required></textarea>
+
+            <button type="submit">Post</button>
+        </form>
+    </div>
+
+    {% for post in posts %}
+
+    <div class="post-card">
+
+        <strong>{{ post.author.username }}</strong>
+
+        <p class="post-date">
+            {{ post.created_at|date:"M d, Y - h:i A" }}
+        </p>
+
+        <div class="post-content">
+            {{ post.content|linebreaksbr }}
+        </div>
+
+        <div class="post-actions">
+
+            <form method="POST"
+                action="{% url 'like_post' post.id %}">
+                {% csrf_token %}
+
+                <button type="submit">
+                    {% if user in post.likes.all %}
+                        Unlike
+                    {% else %}
+                        Like
+                    {% endif %}
+                    ({{ post.likes.count }})
+                </button>
+            </form>
+
+            {% if post.author == user %}
+
+            <form method="POST"
+                action="{% url 'delete_post' post.id %}">
+                {% csrf_token %}
+                <button type="submit">Delete</button>
+            </form>
+
+            {% endif %}
+
+        </div>
+
+        <hr>
+
+        <h4>Comments ({{ post.comments.count }})</h4>
+
+        {% for comment in post.comments.all %}
+
+        <div class="comment">
+            <strong>{{ comment.author.username }}</strong>
+            <p>{{ comment.content }}</p>
+        </div>
+
+        {% endfor %}
+
+        <form method="POST"
+            action="{% url 'add_comment' post.id %}">
+            {% csrf_token %}
+
+            <input type="text" name="content"
+                placeholder="Write a comment..." required>
+
+            <button type="submit">Comment</button>
+        </form>
+
+    </div>
+
+    {% empty %}
+
+    <div class="post-card">
+        <p>No posts yet. Be the first to post!</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
