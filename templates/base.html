@@ -75,7 +75,7 @@
             align-items: center;
             justify-content: center;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: .85rem;
             flex: none;
         }
 
@@ -198,7 +198,8 @@
             align-items: center;
             justify-content: center;
             font-weight: 700;
-            font-size: 1.15rem;
+            font-size: 1rem;
+            letter-spacing: .02em;
         }
 
         img.tw-avatar {
@@ -334,6 +335,16 @@
             overflow-wrap: anywhere;
         }
 
+        .reply-link {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .reply-link:hover {
+            text-decoration: none;
+            color: inherit;
+        }
+
         .tw-btn.reply-btn {
             background: var(--honey);
             color: var(--ink);
@@ -388,7 +399,7 @@
             {% if user.profile.picture %}
             <img class="nav-avatar" src="{{ user.profile.picture.url }}" alt="">
             {% else %}
-            <span class="nav-avatar">{{ user.username|first|upper }}</span>
+            <span class="nav-avatar">{% if user.first_name or user.last_name %}{{ user.first_name|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}{% else %}{{ user.username|slice:":1"|upper }}{% endif %}</span>
             {% endif %}
             <span class="nav-names">
                 <span class="nav-fullname">{{ user.get_full_name|default:user.username }}</span>

@@ -50,7 +50,7 @@
             <div class="reply-list" hidden>
                 {% for comment in post.comments.all %}
                 <div class="reply">
-                    <strong>{{ comment.author.get_full_name|default:comment.author.username }}</strong>
+                    <a href="{% url 'profile' comment.author.username %}" class="reply-link"><strong>{{ comment.author.get_full_name|default:comment.author.username }}</strong></a>
                     <span class="tw-meta">@{{ comment.author.username }}</span>
                     <div>{{ comment.content }}</div>
                 </div>
