@@ -18,37 +18,24 @@
         {% include "avatar.html" with u=post.author %}
         <div class="tw-body">
             <div class="tw-head">
-                <span class="tw-name">{{ post.author.get_full_name|default:post.author.username }}</span>
+                <a class="tw-name" href="{% url 'profile' post.author.username %}" style="text-decoration:none;color:inherit">{{ post.author.get_full_name|default:post.author.username }}</a>
                 <span class="tw-meta">@{{ post.author.username }} · {{ post.created_at|timesince }} ago</span>
             </div>
 
             <p class="tw-text">{{ post.content|linebreaksbr }}</p>
 
             <div class="tw-actions">
-                <details class="replies">
-                    <summary class="tw-btn">💬 {{ post.comments.count }}</summary>
-                    <div class="reply-list">
-                        {% for comment in post.comments.all %}
-                        <div class="reply">
-                            <strong>{{ comment.author.get_full_name|default:comment.author.username }}</strong>
-                            <span class="tw-meta">@{{ comment.author.username }}</span>
-                            <div>{{ comment.content }}</div>
-                        </div>
-                        {% endfor %}
-                        <form class="reply-form" method="POST" action="{% url 'add_comment' post.id %}">
-                            {% csrf_token %}
-                            <input name="content" placeholder="Post your reply" required>
-                            <button type="submit">Reply</button>
-                        </form>
-                    </div>
-                </details>
+                <button type="button" class="tw-btn reply-btn"
+                        onclick="this.closest('.tw-body').querySelector('.reply-list').hidden ^= true">
+                    Reply{% if post.comments.count %} ({{ post.comments.count }}){% endif %}
+                </button>
 
                 <form method="POST" action="{% url 'like_post' post.id %}">
                     {% csrf_token %}
                     {% if user in post.likes.all %}
-                    <button class="tw-btn liked">♥ {{ post.likes.count }}</button>
+                    <button class="tw-btn liked">👍 {{ post.likes.count }}</button>
                     {% else %}
-                    <button class="tw-btn">♡ {{ post.likes.count }}</button>
+                    <button class="tw-btn"><span class="thumb">👍</span> {{ post.likes.count }}</button>
                     {% endif %}
                 </form>
 
@@ -58,6 +45,21 @@
                     <button class="tw-btn">Delete</button>
                 </form>
                 {% endif %}
+            </div>
+
+            <div class="reply-list" hidden>
+                {% for comment in post.comments.all %}
+                <div class="reply">
+                    <strong>{{ comment.author.get_full_name|default:comment.author.username }}</strong>
+                    <span class="tw-meta">@{{ comment.author.username }}</span>
+                    <div>{{ comment.content }}</div>
+                </div>
+                {% endfor %}
+                <form class="reply-form" method="POST" action="{% url 'add_comment' post.id %}">
+                    {% csrf_token %}
+                    <input name="content" placeholder="Post your reply" required>
+                    <button type="submit" class="check-btn" aria-label="Send reply" title="Send reply">→</button>
+                </form>
             </div>
         </div>
     </article>

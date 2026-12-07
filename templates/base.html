@@ -233,8 +233,7 @@
         .compose-bar {
             display: flex;
             justify-content: flex-end;
-            border-top: 1px solid var(--line);
-            padding-top: .6rem;
+            padding-top: .25rem;
         }
 
         .tweet {
@@ -281,7 +280,7 @@
         .tw-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 1.5rem;
+            gap: .75rem;
             align-items: flex-start;
         }
 
@@ -305,26 +304,20 @@
             }
 
             .tw-btn.liked {
-                color: #e0245e;
+                color: var(--honey-dark);
+                background: var(--honey-soft);
+                font-weight: 700;
             }
 
                 .tw-btn.liked:hover {
-                    background: #fde8ef;
-                    color: #e0245e;
+                    background: var(--honey-soft);
+                    color: var(--honey-dark);
                 }
 
-        summary::-webkit-details-marker {
-            display: none;
-        }
-
-        .replies {
-            flex-basis: 100%;
-            order: 2;
-        }
-
-            .replies summary {
-                display: inline-block;
-            }
+                .tw-btn:not(.liked) .thumb {
+                filter: grayscale(1);
+                opacity: .6;
+                }
 
         .reply-list {
             margin-top: .6rem;
@@ -332,9 +325,30 @@
             border-left: 2px solid var(--line);
         }
 
+        .reply-list[hidden] {
+            display: none;
+        }
+
         .reply {
             padding: .4rem 0;
             overflow-wrap: anywhere;
+        }
+
+        .tw-btn.reply-btn {
+            background: var(--honey);
+            color: var(--ink);
+            font-weight: 600;
+            font-size: .9rem;
+            padding: .45rem 1.1rem;
+        }
+
+        .tw-btn.reply-btn:hover {
+                background: var(--honey-dark);
+                color: #fff;
+        }
+
+        .reply-form .check-btn {
+            min-width: 4.5rem;
         }
 
         .reply-form {

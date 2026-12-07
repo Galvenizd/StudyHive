@@ -77,7 +77,7 @@
         <label for="{{ form.bio.id_for_label }}"><strong>Bio</strong></label>
         {{ form.bio }}
         {% for error in form.bio.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
-        <p class="tw-meta">Up to 160 characters.</p>
+        <p class="tw-meta">Up to 300 characters.</p>
 
         <button type="submit">Save</button>
         <a class="btn btn-ghost" href="{% url 'profile' user.username %}">Cancel</a>

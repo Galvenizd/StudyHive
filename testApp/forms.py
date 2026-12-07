@@ -80,8 +80,8 @@ class ProfilePictureForm(forms.ModelForm):
         widgets = {
             "bio": forms.Textarea(attrs={
                 "rows": 3,
-                "maxlength": 160,
-                "placeholder": "Tell people about yourself",
+                "maxlength": 300,
+                "placeholder": "About yourself",
             }),
         }
 

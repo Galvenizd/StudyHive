@@ -7,7 +7,7 @@ from django.contrib.auth.models import User
 class Profile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="profile")
     picture = models.ImageField(upload_to="avatars/", blank=True)
-    bio = models.TextField(max_length=160, blank=True)
+    bio = models.TextField(max_length=300, blank=True)
 
     def __str__(self):
         return f"Profile of {self.user.username}"
