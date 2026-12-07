@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block title %}Social Hub | StudyHive{% endblock %}
+
+{% block extra_head %}
+<style>
+    .social-header {
+        background: var(--honey-soft);
+        padding: 25px;
+        border-radius: var(--radius);
+        margin-bottom: 20px;
+    }
+
+        .social-header h1 {
+            margin-bottom: 5px;
+        }
+
+    textarea, input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        font: inherit;
+        margin-bottom: 10px;
+    }
+
+    textarea {
+        resize: vertical;
+    }
+
+    .post-actions {
+        display: flex;
+        gap: 10px;
+        margin: 15px 0;
+    }
+
+    .comment {
+        background: var(--bg);
+        padding: 10px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+    }
+
+    .post-date {
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    .avatar {
+        background: var(--honey-soft);
+        color: var(--honey-dark);
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    .post-user {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .post-content {
+        overflow-wrap: anywhere;
+    }
+
+    hr {
+        border: none;
+        border-top: 1px solid var(--line);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="social-header">
+    <h1>Social Hub</h1>
+    <p>Connect, collaborate, and study together.</p>
+</div>
+
+<div class="post">
+    <h3>Create a Post</h3>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <textarea name="content" rows="3"
+                  placeholder="Share something with your classmates..."
+                  required></textarea>
+
+        <button type="submit">Post</button>
+    </form>
+</div>
+
+<h2>Community Feed</h2>
+
+{% for post in posts %}
+
+<div class="post">
+
+    <div class="post-user">
+        <div class="avatar">
+            {{ post.author.username|first|upper }}
+        </div>
+
+        <div>
+            <strong>{{ post.author.username }}</strong>
+            <div class="post-date">
+                {{ post.created_at|timesince }} ago
+            </div>
+        </div>
+    </div>
+
+    <p class="post-content">{{ post.content|linebreaksbr }}</p>
+
+    <div class="post-actions">
+
+        <form method="POST"
+              action="{% url 'like_post' post.id %}">
+            {% csrf_token %}
+
+            <button class="btn-ghost">
+                {% if user in post.likes.all %}
+                Unlike
+                {% else %}
+                Like
+                {% endif %}
+                ({{ post.likes.count }})
+            </button>
+        </form>
+
+        {% if post.author == user %}
+
+        <form method="POST"
+              action="{% url 'delete_post' post.id %}">
+            {% csrf_token %}
+            <button class="btn-ghost">Delete</button>
+        </form>
+
+        {% endif %}
+
+    </div>
+
+    <hr>
+
+    <h4>Comments ({{ post.comments.count }})</h4>
+
+    {% for comment in post.comments.all %}
+
+    <div class="comment">
+        <strong>{{ comment.author.username }}</strong>
+        <div>{{ comment.content }}</div>
+    </div>
+
+    {% endfor %}
+
+    <form method="POST"
+          action="{% url 'add_comment' post.id %}">
+        {% csrf_token %}
+
+        <input name="content"
+               placeholder="Write a comment..." required>
+
+        <button type="submit">Comment</button>
+    </form>
+
+</div>
+
+{% empty %}
+
+<div class="post">
+    <p>No posts yet. Be the first to share something!</p>
+</div>
+
+{% endfor %}
+
+{% endblock %}
