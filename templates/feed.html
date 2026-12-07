@@ -1,0 +1,69 @@
+﻿<div class="timeline">
+    <div class="tl-title">Home</div>
+
+    <form class="compose" method="POST" action="{% url 'social_hub' %}">
+        {% csrf_token %}
+        {% include "avatar.html" with u=user %}
+        <div class="compose-main">
+            <textarea name="content" rows="2" placeholder="Share your thoughts" required
+                      oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea>
+            <div class="compose-bar">
+                <button type="submit">Post</button>
+            </div>
+        </div>
+    </form>
+
+    {% for post in posts %}
+    <article class="tweet">
+        {% include "avatar.html" with u=post.author %}
+        <div class="tw-body">
+            <div class="tw-head">
+                <a class="tw-name" href="{% url 'profile' post.author.username %}" style="text-decoration:none;color:inherit">{{ post.author.get_full_name|default:post.author.username }}</a>
+                <span class="tw-meta">@{{ post.author.username }} · {{ post.created_at|timesince }} ago</span>
+            </div>
+
+            <p class="tw-text">{{ post.content|linebreaksbr }}</p>
+
+            <div class="tw-actions">
+                <button type="button" class="tw-btn reply-btn"
+                        onclick="this.closest('.tw-body').querySelector('.reply-list').hidden ^= true">
+                    Reply{% if post.comments.count %} ({{ post.comments.count }}){% endif %}
+                </button>
+
+                <form method="POST" action="{% url 'like_post' post.id %}">
+                    {% csrf_token %}
+                    {% if user in post.likes.all %}
+                    <button class="tw-btn liked">👍 {{ post.likes.count }}</button>
+                    {% else %}
+                    <button class="tw-btn"><span class="thumb">👍</span> {{ post.likes.count }}</button>
+                    {% endif %}
+                </form>
+
+                {% if post.author == user %}
+                <form method="POST" action="{% url 'delete_post' post.id %}">
+                    {% csrf_token %}
+                    <button class="tw-btn">Delete</button>
+                </form>
+                {% endif %}
+            </div>
+
+            <div class="reply-list" hidden>
+                {% for comment in post.comments.all %}
+                <div class="reply">
+                    <a href="{% url 'profile' comment.author.username %}" class="reply-link"><strong>{{ comment.author.get_full_name|default:comment.author.username }}</strong></a>
+                    <span class="tw-meta">@{{ comment.author.username }}</span>
+                    <div>{{ comment.content }}</div>
+                </div>
+                {% endfor %}
+                <form class="reply-form" method="POST" action="{% url 'add_comment' post.id %}">
+                    {% csrf_token %}
+                    <input name="content" placeholder="Post your reply" required>
+                    <button type="submit" class="check-btn" aria-label="Send reply" title="Send reply">→</button>
+                </form>
+            </div>
+        </div>
+    </article>
+    {% empty %}
+    <div class="tl-empty">No posts yet. Be the first to share something!</div>
+    {% endfor %}
+</div>
