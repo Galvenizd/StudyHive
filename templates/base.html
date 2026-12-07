@@ -14,7 +14,7 @@
             --line: #ece6da;
             --bg: #fbf8f2;
             --card: #ffffff;
-            --radius: 12px;
+            --radius: 16px;
         }
 
         * {
@@ -26,8 +26,16 @@
             font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
             color: var(--ink);
             background: var(--bg);
-            line-height: 1.55;
+            line-height: 1.5;
         }
+
+        a {
+            color: var(--honey-dark);
+        }
+
+            a:hover {
+                color: var(--ink);
+            }
 
         nav {
             position: sticky;
@@ -40,6 +48,53 @@
             background: var(--card);
             border-bottom: 1px solid var(--line);
             box-shadow: 0 1px 8px rgba(0,0,0,.04);
+        }
+
+            nav form {
+                margin: 0;
+            }
+
+        a.btn.nav-profile {
+            display: inline-flex;
+            flex-direction: row;
+            align-items: center;
+            gap: .6rem;
+            padding: .3rem 1rem .3rem .4rem;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .nav-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--honey-soft);
+            color: var(--honey-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            flex: none;
+        }
+
+        .nav-names {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            line-height: 1.2;
+        }
+
+        .nav-fullname {
+            font-weight: 600;
+            font-size: .9rem;
+        }
+
+        .nav-handle {
+            font-weight: 400;
+            font-size: .75rem;
+            color: var(--muted);
         }
 
         .brand {
@@ -63,13 +118,9 @@
             color: var(--honey-dark);
         }
 
-        nav form {
-            margin: 0;
-        }
-
         main {
-            max-width: 720px;
-            margin: 2rem auto;
+            max-width: 600px;
+            margin: 1.25rem auto 3rem;
             padding: 0 1rem;
         }
 
@@ -79,25 +130,18 @@
             margin: 0 0 1rem;
         }
 
-        a {
-            color: var(--honey-dark);
-        }
-
-            a:hover {
-                color: var(--ink);
-            }
-
         button, .btn {
             font: inherit;
             font-weight: 600;
             font-size: .9rem;
-            padding: .45rem 1rem;
+            padding: .45rem 1.1rem;
             border: 0;
             border-radius: 999px;
             background: var(--honey);
             color: var(--ink);
             cursor: pointer;
             text-decoration: none;
+            display: inline-block;
             transition: background .15s, transform .15s;
         }
 
@@ -120,14 +164,198 @@
                 color: var(--ink);
             }
 
-        .post {
+        .timeline {
             background: var(--card);
             border: 1px solid var(--line);
             border-radius: var(--radius);
-            padding: 1rem 1.25rem;
-            margin: 1rem 0;
-            box-shadow: 0 2px 10px rgba(0,0,0,.03);
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,.05);
         }
+
+        .tl-title {
+            padding: .9rem 1rem;
+            font-weight: 800;
+            font-size: 1.2rem;
+            border-bottom: 1px solid var(--line);
+            background: rgba(255,255,255,.85);
+            backdrop-filter: blur(6px);
+        }
+
+        .tl-empty {
+            padding: 2.5rem 1rem;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .tw-avatar {
+            flex: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--honey-soft);
+            color: var(--honey-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+
+        img.tw-avatar {
+            object-fit: cover;
+        }
+
+        .compose {
+            display: flex;
+            gap: .75rem;
+            padding: 1rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .compose-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .compose textarea {
+            width: 100%;
+            border: 0;
+            outline: none;
+            resize: none;
+            background: transparent;
+            font: inherit;
+            font-size: 1.15rem;
+            padding: .5rem 0;
+            margin: 0;
+            color: var(--ink);
+        }
+
+        .compose-bar {
+            display: flex;
+            justify-content: flex-end;
+            border-top: 1px solid var(--line);
+            padding-top: .6rem;
+        }
+
+        .tweet {
+            display: flex;
+            gap: .75rem;
+            padding: .9rem 1rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+            .tweet:last-child {
+                border-bottom: 0;
+            }
+
+            .tweet:hover {
+                background: #fdfbf6;
+            }
+
+        .tw-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .tw-head {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .35rem;
+            align-items: baseline;
+        }
+
+        .tw-name {
+            font-weight: 700;
+        }
+
+        .tw-meta {
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        .tw-text {
+            margin: .15rem 0 .5rem;
+            overflow-wrap: anywhere;
+        }
+
+        .tw-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+            .tw-actions form {
+                margin: 0;
+            }
+
+        .tw-btn {
+            background: none;
+            color: var(--muted);
+            font-weight: 500;
+            padding: .25rem .6rem;
+            border-radius: 999px;
+            list-style: none;
+            cursor: pointer;
+        }
+
+            .tw-btn:hover {
+                background: var(--honey-soft);
+                color: var(--honey-dark);
+            }
+
+            .tw-btn.liked {
+                color: #e0245e;
+            }
+
+                .tw-btn.liked:hover {
+                    background: #fde8ef;
+                    color: #e0245e;
+                }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .replies {
+            flex-basis: 100%;
+            order: 2;
+        }
+
+            .replies summary {
+                display: inline-block;
+            }
+
+        .reply-list {
+            margin-top: .6rem;
+            padding-left: .75rem;
+            border-left: 2px solid var(--line);
+        }
+
+        .reply {
+            padding: .4rem 0;
+            overflow-wrap: anywhere;
+        }
+
+        .reply-form {
+            display: flex;
+            gap: .5rem;
+            margin-top: .5rem;
+        }
+
+            .reply-form input {
+                flex: 1;
+                font: inherit;
+                padding: .5rem .8rem;
+                border: 1px solid var(--line);
+                border-radius: 999px;
+                background: #fff;
+            }
+
+                .reply-form input:focus {
+                    outline: 2px solid var(--honey);
+                    border-color: transparent;
+                }
     </style>
     {% block extra_head %}{% endblock %}
 </head>
@@ -142,12 +370,18 @@
         </a>
         {% if user.is_authenticated %}
         <a class="btn btn-ghost" href="{% url 'home' %}">Home</a>
-        <a class="btn" href="{% url 'social_hub' %}">Social Hub</a>
-        <span>Hi, {{ user.first_name|default:user.username }}</span>
+        <a class="btn btn-ghost nav-profile" href="{% url 'profile' user.username %}">
+            {% if user.profile.picture %}
+            <img class="nav-avatar" src="{{ user.profile.picture.url }}" alt="">
+            {% else %}
+            <span class="nav-avatar">{{ user.username|first|upper }}</span>
+            {% endif %}
+            <span class="nav-names">
+                <span class="nav-fullname">{{ user.get_full_name|default:user.username }}</span>
+                {% if user.get_full_name %}<span class="nav-handle">@{{ user.username }}</span>{% endif %}
+            </span>
+        </a>
         <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn-ghost">Log out</button></form>
-        {% else %}
-        <a class="btn btn-ghost" href="{% url 'login' %}">Log in</a>
-        <a class="btn" href="{% url 'signup' %}">Sign up</a>
         {% endif %}
     </nav>
 

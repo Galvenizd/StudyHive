@@ -1,0 +1,78 @@
+﻿{% extends "base.html" %}
+{% block title %}{{ profile_user.get_full_name|default:profile_user.username }} | StudyHive{% endblock %}
+{% block extra_head %}
+<style>
+    .profile-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        box-shadow: 0 8px 30px rgba(0,0,0,.05);
+    }
+
+        .profile-card .tw-avatar {
+            width: 72px;
+            height: 72px;
+            font-size: 2rem;
+        }
+
+        .profile-card h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .profile-card .tw-meta {
+            margin: 0;
+        }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="profile-card">
+    {% include "avatar.html" with u=profile_user %}
+    <div>
+        <h1>{{ profile_user.get_full_name|default:profile_user.username }}</h1>
+        <p class="tw-meta">@{{ profile_user.username }} · {{ posts|length }} post{{ posts|length|pluralize }}</p>
+        {% if profile_user.profile.bio %}
+        <p style="margin:.5rem 0">{{ profile_user.profile.bio|linebreaksbr }}</p>
+        {% endif %}
+        <p class="tw-meta">Joined {{ profile_user.date_joined|date:"F Y" }}</p>
+        {% if profile_user == user %}
+        <a class="btn btn-ghost" href="{% url 'edit_profile' %}" style="margin-top:.5rem">Edit profile</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="timeline">
+    <div class="tl-title">Posts</div>
+
+    {% for post in posts %}
+    <article class="tweet">
+        <div class="tw-avatar">{{ post.author.username|first|upper }}</div>
+        <div class="tw-body">
+            <div class="tw-head">
+                <span class="tw-name">{{ post.author.get_full_name|default:post.author.username }}</span>
+                <span class="tw-meta">@{{ post.author.username }} · {{ post.created_at|timesince }} ago</span>
+            </div>
+            <p class="tw-text">{{ post.content|linebreaksbr }}</p>
+            <div class="tw-actions">
+                <span class="tw-meta">💬 {{ post.comments.count }}</span>
+                <span class="tw-meta">♥ {{ post.likes.count }}</span>
+                {% if post.author == user %}
+                <form method="POST" action="{% url 'delete_post' post.id %}">
+                    {% csrf_token %}
+                    <button class="tw-btn">Delete</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </article>
+    {% empty %}
+    <div class="tl-empty">No posts yet.</div>
+    {% endfor %}
+</div>
+{% endblock %}

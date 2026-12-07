@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Edit profile | StudyHive{% endblock %}
+{% block extra_head %}
+<style>
+    .edit-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        box-shadow: 0 8px 30px rgba(0,0,0,.05);
+    }
+
+        .edit-card .tw-avatar {
+            width: 96px;
+            height: 96px;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .edit-card input[type=file] {
+            display: block;
+            margin: .5rem 0 1rem;
+            font: inherit;
+        }
+
+        .edit-card textarea {
+            display: block;
+            width: 100%;
+            font: inherit;
+            padding: .6rem .85rem;
+            margin: .35rem 0 .25rem;
+            resize: vertical;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+        }
+
+        .edit-card textarea:focus {
+                outline: 2px solid var(--honey);
+                border-color: transparent;
+        }
+
+        .edit-card input[type=text] {
+            display: block;
+            width: 100%;
+            font: inherit;
+            padding: .6rem .85rem;
+            margin: .35rem 0 .25rem;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+        }
+
+        .edit-card input[type=text]:focus {
+                outline: 2px solid var(--honey);
+                border-color: transparent;
+        }
+
+    .field-error {
+        color: #d93025;
+        font-size: .85rem;
+    }
+</style>
+{% endblock %}
+{% block content %}
+<div class="edit-card">
+    <h1>Edit profile </h1>
+    {% include "avatar.html" with u=user %}
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label for="{{ form.full_name.id_for_label }}"><strong>Full Name</strong></label>
+        {{ form.full_name }}
+        {% for error in form.full_name.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        <p class="tw-meta">First name, optional middle name or initial, and last name.</p>
+        <label><strong>Profile picture</strong></label>
+        {{ form.picture }}
+        {% for error in form.picture.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+
+        <label for="{{ form.bio.id_for_label }}"><strong>Bio</strong></label>
+        {{ form.bio }}
+        {% for error in form.bio.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        <p class="tw-meta">Up to 160 characters.</p>
+
+        <button type="submit">Save</button>
+        <a class="btn btn-ghost" href="{% url 'profile' user.username %}">Cancel</a>
+    </form>
+</div>
+{% endblock %}

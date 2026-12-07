@@ -1,0 +1,5 @@
+{% if u.profile.picture %}
+<img class="tw-avatar" src="{{ u.profile.picture.url }}" alt="">
+{% else %}
+<div class="tw-avatar">{{ u.username|first|upper }}</div>
+{% endif %}
